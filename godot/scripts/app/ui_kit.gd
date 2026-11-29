@@ -72,21 +72,6 @@ static func box(fill: Color, edge := Color.TRANSPARENT, radius := 8, border := 2
 	return s
 
 # ---------------------------------------------------------------- skin
-# Painted nine-patch surfaces (tools/make_ui_skin.py): riveted metal plates,
-# a copper key, a heavy socket frame, thermal paper and a CRT glass.
-
-const SKIN_SCALE := {"lg": 0.45, "sm": 0.2, "xs": 0.13}
-## Rim (texture margin) and transparent outer edge of each 512 px source cell.
-const SKIN_CAP := {"glass": 84, "strip": 70, "amber": 84, "graphite": 84, "socket": 96, "rail": 70, "paper": 40, "screen": 76}
-const SKIN_EDGE := {"glass": 22, "strip": 22, "amber": 22, "graphite": 22, "socket": 22, "rail": 22, "paper": 8, "screen": 6}
-
-## Painted rim thickness per side (left, top, right, bottom) in the 512 px
-## source cell, measured from the art. The nine-patch border must cover the
-## whole rim, or part of the decoration lands in the stretched centre and the
-## plate looks warped as it grows.
-const SKIN_RIM := {"glass": [49, 50, 41, 63], "strip": [27, 32, 27, 53], "amber": [46, 58, 54, 70],
-	"graphite": [53, 44, 44, 69], "socket": [74, 74, 74, 97], "rail": [30, 54, 38, 83],
-	"paper": [9, 9, 9, 9], "screen": [41, 41, 41, 49]}
 
 static func skin(name: String, size := "lg", pad := -1.0, tint := Color.WHITE) -> StyleBox:
 	if mobile_ui:return box(PAPER,INK,8,2,8 if pad<0 else pad,0)
@@ -163,9 +148,6 @@ static func notice_style(tone: String,pad := 12) -> StyleBoxFlat:
 	s.bg_color=NOTICE_ERROR if urgent else AUX_PAPER
 	s.border_width_left=8
 	return s
-
-const KEY_SKIN := {"primary": "amber", "secondary": "graphite", "danger": "graphite", "good": "glass", "chip": "socket"}
-const KEY_TINT := {"primary": Color(1, 1, 1), "secondary": Color(0.92, 0.95, 1.0), "danger": Color(1.25, 0.72, 0.66), "good": Color(0.8, 1.2, 0.95), "chip": Color(1, 1, 1)}
 
 ## compact: icon-only keys and small tiles use the thin xs rim and tight
 ## padding, so the icon or label fills the key instead of a heavy frame.

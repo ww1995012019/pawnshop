@@ -1,10 +1,10 @@
 # Godot item art, v2
 
-Original generated master sheets for the retro orbital pawnshop. These are the art sources; the game consumes the packed textures in `godot/assets/atlas/`.
+Original master sheets for the retired goods catalogue. The current game uses the watch catalogue.
 
 The direction uses colored outlines, deliberate pixel clusters, varied enamel colors, brass, glass, leather and paper. Each item has a dedicated front and back. The source grids follow the existing catalogue ordering: core 6×4, expansion 4×3, annex 5×5. Annex cell 20 is the assembled airlock maintenance kit; cells 21–24 are spare consumable artwork.
 
-Rebuild runtime sprites with:
+To regenerate the old packed sprites locally in `godot/assets/atlas/`, run:
 
 ```bash
 python3 godot/tools/prepare_item_art.py

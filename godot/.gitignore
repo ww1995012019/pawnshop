@@ -1,3 +1,8 @@
 .godot/
 build/
 tests/traces/
+# Optional outputs from the legacy art tools.
+/assets/ui/skin/
+/assets/atlas/orbital-items-*
+/assets/atlas/orbital-expansion-*
+/assets/atlas/orbital-annex-*
